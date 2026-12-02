@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milan Roby — Multimedia Content Producer, Remote</title>
+  <meta name="description" content="Milan Roby is a multimedia content producer available for remote work. He shoots, edits, colors, and designs short-form video and campaign ads for artists and product brands.">
+  <meta property="og:title" content="Milan Roby — Multimedia Content Producer">
+  <meta property="og:description" content="Remote producer. Short-form video, color, and ads — from the shoot to the file you post.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/video/brezay.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110f0c'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='13' fill='%23f3ecdf'%3EMR%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110f0c;
+      --bg-2: #1b1814;
+      --fg: #f4efe6;
+      --muted: #b7ad9f;
+      --line: rgba(244, 239, 230, 0.14);
+      --accent: #e6b15a;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.45;
+      letter-spacing: -0.011em;
+    }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .skip {
+      position: absolute; left: 12px; top: -40px; background: var(--fg); color: var(--bg);
+      padding: 8px 12px; z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 5;
+      backdrop-filter: blur(16px);
+      background: rgba(17, 15, 12, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex; align-items: center; gap: 22px;
+    }
+    .name {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px; text-decoration: none; letter-spacing: -0.03em;
+    }
+    nav { display: flex; gap: 18px; margin-left: auto; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--fg); }
+    .hire {
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hire:hover { background: var(--accent); color: #1a1408; }
+
+    .hero { padding: 54px 0 18px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(46px, 6.4vw, 84px);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      max-width: 14ch;
+    }
+    .lede {
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 19px;
+      margin: 22px 0 0;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; border-radius: 999px; padding: 12px 18px; font-size: 15px;
+    }
+    .btn-solid { background: var(--fg); color: var(--bg); }
+    .btn-solid:hover { background: white; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--fg); }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    .can {
+      list-style: none; padding: 28px 0 0; margin: 28px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    }
+    .can strong { display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+    .can span { color: var(--muted); font-size: 14.5px; }
+
+    section { padding: 54px 0; scroll-margin-top: 78px; }
+    .section-head { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-bottom: 18px; }
+    h2 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 40px; font-weight: 400; letter-spacing: -0.03em;
+    }
+    .section-head p { margin: 0; color: var(--muted); max-width: 36rem; }
+
+    .film {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .piece { min-width: 0; }
+    .stage {
+      position: relative;
+      background: #070605;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .stage video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #070605;
+    }
+    .stage.ratio-4x5 video { aspect-ratio: 4 / 5; }
+    .play {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,.05) 40%);
+      border: 0; color: white; cursor: pointer; padding: 0;
+    }
+    .play i {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--fg); color: var(--bg);
+      display: grid; place-items: center;
+      font-style: normal; font-size: 18px; padding-left: 3px;
+    }
+    .stage.playing .play { display: none; }
+    .meta { padding: 10px 2px 0; }
+    .meta b { display: block; font-weight: 600; font-size: 15px; }
+    .meta span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+    .time { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: 0.04em; }
+
+    .grades {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px 14px;
+    }
+    .compare { margin: 0; }
+    .frame { position: relative; border-radius: 14px; overflow: hidden; background: #070605; user-select: none; }
+    .frame img { width: 100%; height: auto; }
+    .frame .before {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      clip-path: inset(0 54% 0 0);
+    }
+    .frame input[type="range"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: ew-resize; accent-color: var(--accent);
+    }
+    .handle {
+      position: absolute; top: 0; bottom: 0; left: 46%; width: 2px;
+      background: white; pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.3);
+    }
+    .handle::after {
+      content: "";
+      position: absolute; top: 50%; left: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    }
+    .tag {
+      position: absolute; top: 10px; z-index: 1; pointer-events: none;
+      background: rgba(12,10,8,.72); color: white;
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 7px; border-radius: 999px;
+    }
+    .tag-before { left: 10px; }
+    .tag-after { right: 10px; }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    figcaption strong { color: var(--fg); font-weight: 600; }
+
+    .ad-row {
+      display: grid;
+      grid-template-columns: 1.35fr 0.72fr 0.72fr 0.72fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .ad { margin: 0; }
+    .ad img { width: 100%; height: auto; border-radius: 12px; background: #070605; }
+    .ad figcaption { font-size: 13.5px; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about p { margin: 0 0 16px; font-size: 18px; }
+    .about .quiet { color: var(--muted); font-size: 16px; }
+    .facts { border-top: 1px solid var(--line); }
+    .facts div { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .facts dt { color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .facts dd { margin: 4px 0 0; }
+
+    .contact {
+      background: var(--bg-2);
+      border-radius: 22px;
+      padding: 36px;
+      display: flex; justify-content: space-between; gap: 24px; align-items: end;
+    }
+    .contact h2 { font-size: clamp(36px, 5vw, 58px); max-width: 12ch; }
+    .contact a { color: var(--fg); }
+    .contact p { margin: 8px 0 0; color: var(--muted); }
+    .contact-links { text-align: right; font-size: 20px; }
+    .contact-links a { display: block; text-decoration: none; border-bottom: 1px solid transparent; }
+    .contact-links a:hover { border-bottom-color: var(--accent); }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex; justify-content: space-between; gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .can, .film, .grades, .ad-row, .about { grid-template-columns: 1fr 1fr; }
+      .film { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+      .piece { flex: 0 0 220px; scroll-snap-align: start; }
+      .ad-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+      .ad { flex: 0 0 240px; scroll-snap-align: start; }
+      .ad:first-child { flex-basis: 340px; }
+      nav { display: none; }
+      .contact, .section-head, footer { display: block; }
+      .contact-links { text-align: left; margin-top: 18px; }
+    }
+    @media (max-width: 680px) {
+      .wrap, .bar { width: min(1180px, calc(100% - 28px)); }
+      .can, .grades, .about { grid-template-columns: 1fr; }
+      h1 { font-size: 44px; }
+      .hero { padding-top: 32px; }
+      .contact { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="site">
+    <div class="bar">
+      <a class="name" href="#top">Milan Roby</a>
+      <nav>
+        <a href="#work">Video</a>
+        <a href="#color">Color</a>
+        <a href="#ads">Ads</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="hire" href="#contact">Available remote</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <p class="eyebrow">Multimedia content producer</p>
+      <h1>I make the video, the color, and the ads.</h1>
+      <p class="lede">I produce short-form content for artists and product brands. I shoot it, cut it, grade it, and design the stills — then hand you a file you can post. Based in Memphis. Built for remote teams.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#work">Watch the work</a>
+        <a class="btn btn-ghost" href="mailto:milanroby.work@gmail.com">milanroby.work@gmail.com</a>
+      </div>
+      <ul class="can">
+        <li><strong>Shoot and light</strong><span>Studio, events, and location. Sony A7III and DJI Osmo.</span></li>
+        <li><strong>Edit</strong><span>Reels, TikTok, and Shorts. Hooks, captions, and pacing.</span></li>
+        <li><strong>Color</strong><span>Grades that make a raw frame look finished.</span></li>
+        <li><strong>Ads</strong><span>Static and video creative with one clear offer.</span></li>
+      </ul>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Video</h2>
+          <p>Press play. These are finished social cuts — interviews, performances, and product spots.</p>
+        </div>
+        <div class="film">
+          <article class="piece">
+            <div class="stage">
+              <video poster="media/video/brezay.jpg" preload="metadata" playsinline src="media/video/brezay.mp4"></video>
+              <button class="play" type="button" aria-label="Play Brezay artist reel"><i>▶</i></button>
+            </div>
+            <div class="meta">
+              <b>Brezay <span class="time">0:31</span></b>
+              <span>Artist reel. Studio lighting, interview, and captions cut for Instagram.</span>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="stage ratio-4x5">
+              <video poster="media/video/saves-time.jpg" preload="metadata" playsinline src="media/video/saves-time.mp4"></video>
+              <button class="play" type="button" aria-label="Play Sound Credit saves time"><i>▶</i></button>
+            </div>
+            <div class="meta">
+              <b>It saves you time <span class="time">0:22</span></b>
+              <span>Sound Credit. Event interviews cut to one product benefit, in 4:5.</span>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="stage">
+              <video poster="media/video/victoria-alex.jpg" preload="metadata" playsinline src="media/video/victoria-alex.mp4"></video>
+              <button class="play" type="button" aria-label="Play Victoria Alex reel"><i>▶</i></button>
+            </div>
+            <div class="meta">
+              <b>Victoria Alex <span class="time">0:27</span></b>
+              <span>Performance and interview in one vertical story about credits and splits.</span>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="stage">
+              <video poster="media/video/tony-d.jpg" preload="metadata" playsinline src="media/video/tony-d.mp4"></video>
+              <button class="play" type="button" aria-label="Play Tony D studio interview"><i>▶</i></button>
+            </div>
+            <div class="meta">
+              <b>Tony D <span class="time">0:53</span></b>
+              <span>Studio sit-down for Instagram. Light, grade, and caption timing.</span>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="stage">
+              <video poster="media/video/credits-arent-lost.jpg" preload="metadata" playsinline src="media/video/credits-arent-lost.mp4"></video>
+              <button class="play" type="button" aria-label="Play Your Credits Aren't Lost"><i>▶</i></button>
+            </div>
+            <div class="meta">
+              <b>Your credits aren’t lost <span class="time">0:18</span></b>
+              <span>Sound Credit. Trade-show interviews plus a graphic that states the point.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="color">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Color</h2>
+          <p>Drag the line. Left is the camera file. Right is the grade.</p>
+        </div>
+        <div class="grades">
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/1-after.jpg" alt="Color graded event interview">
+              <img class="before" src="media/color/1-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, event interview">
+            </div>
+            <figcaption><strong>Event interview.</strong> Contrast and skin so the person separates from the hall.</figcaption>
+          </figure>
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/5-after.jpg" alt="Color graded host portrait">
+              <img class="before" src="media/color/5-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, host portrait">
+            </div>
+            <figcaption><strong>On-camera host.</strong> Even skin, cooler background, face first.</figcaption>
+          </figure>
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/4-after.jpg" alt="Color graded artist with instrument">
+              <img class="before" src="media/color/4-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, artist portrait">
+            </div>
+            <figcaption><strong>Artist portrait.</strong> Deeper blacks, natural skin, gold stays gold.</figcaption>
+          </figure>
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/6-after.jpg" alt="Color graded studio interview">
+              <img class="before" src="media/color/6-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, studio interview">
+            </div>
+            <figcaption><strong>Studio sit-down.</strong> Magenta practicals held, face opened up.</figcaption>
+          </figure>
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/2-after.jpg" alt="Color graded close portrait">
+              <img class="before" src="media/color/2-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, close portrait">
+            </div>
+            <figcaption><strong>Close portrait.</strong> Warmer skin, controlled highlights, background falls off.</figcaption>
+          </figure>
+          <figure class="compare">
+            <div class="frame">
+              <img src="media/color/3-after.jpg" alt="Color graded floor interview">
+              <img class="before" src="media/color/3-before.jpg" alt="">
+              <span class="tag tag-before">Before</span>
+              <span class="tag tag-after">After</span>
+              <span class="handle"></span>
+              <input type="range" min="0" max="100" value="46" aria-label="Compare before and after, floor interview">
+            </div>
+            <figcaption><strong>Floor interview.</strong> Mixed event light cleaned up without killing the LEDs.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="ads">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ads</h2>
+          <p>Static campaign creative for Sound Credit. The product, the offer, and one next step.</p>
+        </div>
+        <div class="ad-row">
+          <figure class="ad">
+            <img src="media/ads/made-for.jpg" alt="Sound Credit hero ad: Made for how music really gets made.">
+            <figcaption>Hero. One line, one button.</figcaption>
+          </figure>
+          <figure class="ad">
+            <img src="media/ads/organize.jpg" alt="Vertical Sound Credit ad in a studio: Organize your music. Share it in one click.">
+            <figcaption>Photo ad. Studio, then the offer.</figcaption>
+          </figure>
+          <figure class="ad">
+            <img src="media/ads/recreation.jpg" alt="Graphic Sound Credit ad with music folders and a Collab button.">
+            <figcaption>Graphic version of the same offer.</figcaption>
+          </figure>
+          <figure class="ad">
+            <img src="media/ads/transfers.jpg" alt="Sound Credit ad: we don't settle for just transfers, with laptop and phone product UI.">
+            <figcaption>Product ad. The screen is the proof.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <div class="section-head"><h2>What I bring</h2></div>
+          <p>I am a hands-on producer. At Sound Credit I make the creative that explains the product: vertical explainers, event interviews, and static ads, from the idea through the cut that ships.</p>
+          <p class="quiet">Before that I spent more than a decade at Ultrium Recording Studios as Lead Engineer and Creative Operations Manager. The work was timing, energy, and how an audience responds. I use that same instinct on video. I edit in Premiere Pro, Final Cut Pro, CapCut, and DaVinci Resolve, and I shoot on a Sony A7III and a DJI Osmo.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Looking for</dt><dd>Remote multimedia, content, and social video roles</dd></div>
+          <div><dt>Based</dt><dd>Memphis, TN · working remote</dd></div>
+          <div><dt>Delivers</dt><dd>Short-form video, color, and campaign ads</dd></div>
+          <div><dt>Tools</dt><dd>Premiere, Final Cut, CapCut, DaVinci Resolve, Sony A7III, DJI Osmo</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Hire me remote.</h2>
+            <p>Send the role. I’ll send the cut.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:milanroby.work@gmail.com">milanroby.work@gmail.com</a>
+            <a href="tel:+19012303975">(901) 230-3975</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Milan Roby · Multimedia content producer</span>
+    <span>Memphis · Remote</span>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".stage").forEach(function (stage) {
+      var video = stage.querySelector("video");
+      var btn = stage.querySelector(".play");
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("video").forEach(function (other) {
+          if (other !== video) {
+            other.pause();
+            other.closest(".stage").classList.remove("playing");
+          }
+        });
+        stage.classList.add("playing");
+        video.controls = true;
+        video.muted = false;
+        video.play();
+      });
+      video.addEventListener("play", function () {
+        stage.classList.add("playing");
+      });
+      video.addEventListener("pause", function () {
+        if (video.currentTime === 0 || video.ended) stage.classList.remove("playing");
+      });
+    });
+
+    document.querySelectorAll(".compare").forEach(function (block) {
+      var input = block.querySelector("input");
+      var before = block.querySelector(".before");
+      var bar = block.querySelector(".handle");
+      function set(value) {
+        var right = 100 - Number(value);
+        before.style.clipPath = "inset(0 " + right + "% 0 0)";
+        bar.style.left = value + "%";
+      }
+      set(input.value);
+      input.addEventListener("input", function () { set(input.value); });
+    });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Milan Roby",
+    "jobTitle": "Multimedia Content Producer",
+    "email": "mailto:milanroby.work@gmail.com",
+    "telephone": "+1-901-230-3975",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Memphis",
+      "addressRegion": "TN",
+      "addressCountry": "US"
+    },
+    "description": "Remote multimedia content producer. Short-form video, color grading, and campaign ads for artists and product brands."
+  }
+  </script>
+</body>
+</html>
