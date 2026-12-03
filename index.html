@@ -149,6 +149,7 @@
     .can strong { display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; }
     .can span { color: var(--muted); font-size: 14.5px; }
 
+    #top { scroll-margin-top: 108px; }
     section { padding: 54px 0; scroll-margin-top: 78px; }
     .section-head { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-bottom: 18px; }
     h2 {
@@ -170,6 +171,7 @@
     }
     .film {
       display: flex;
+      align-items: flex-start;
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -208,7 +210,7 @@
       font-style: normal; font-size: 18px; padding-left: 3px;
     }
     .stage.playing .play { display: none; }
-    .meta { order: -1; padding: 0 2px 10px; }
+    .meta { padding: 10px 2px 0; width: 100%; }
     .meta b { display: block; font-weight: 600; font-size: 15px; }
     .meta span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 3px; }
     .time { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 12px; letter-spacing: 0.04em; }
@@ -254,15 +256,32 @@
     figcaption strong { color: var(--fg); font-weight: 600; }
 
     .ad-row {
-      display: grid;
-      grid-template-columns: 1.25fr 0.72fr 0.72fr;
-      gap: 14px;
-      align-items: start;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 12vw 16px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #3a3058 transparent;
     }
-    .ad { margin: 0; }
-    .ad-lead { grid-row: span 2; }
-    .ad img { width: 100%; height: auto; border-radius: 16px; background: #07060c; }
-    .ad figcaption { font-size: 13.5px; }
+    .ad {
+      flex: 0 0 210px;
+      margin: 0;
+      scroll-snap-align: center;
+      transition: flex-basis 0.35s ease;
+    }
+    .ad.is-mid { flex-basis: 250px; }
+    .ad.is-tall { flex-basis: 200px; }
+    .ad.is-active { flex-basis: 340px; }
+    .ad.is-tall.is-active { flex-basis: 250px; }
+    .ad img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #07060c;
+    }
+    .ad figcaption { width: 100%; font-size: 13.5px; margin-top: 8px; }
 
     .built { padding: 8px 0 28px; }
     .built h3 {
@@ -274,42 +293,37 @@
     }
     .strip {
       display: flex;
-      gap: 16px;
+      gap: 22px;
+      align-items: flex-start;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 4px 12vw 8px 0;
+      padding: 4px 18vw 12px 0;
       scrollbar-width: thin;
       scrollbar-color: #3a3058 transparent;
     }
     .slide {
-      flex: 0 0 72%;
+      flex: 0 0 168px;
+      width: 168px;
       scroll-snap-align: start;
       margin: 0;
     }
+    .built.wide .slide { flex-basis: 300px; width: 300px; }
     .slide img {
-      width: 150px;
+      width: 100%;
+      height: auto;
+      display: block;
       border-radius: 22px;
       border: 1px solid rgba(244, 241, 248, 0.16);
       box-shadow: var(--shadow);
       background: #07060c;
     }
-    .built.wide .slide img {
-      width: min(460px, 100%);
-      border-radius: 14px;
-    }
+    .built.wide .slide img { border-radius: 14px; }
     .slide figcaption {
-      margin: 12px 0 0;
-      max-width: 36rem;
+      width: 100%;
+      margin: 8px 0 0;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.45;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .slide.is-active figcaption {
-      opacity: 1;
-      transform: none;
+      font-size: 13.5px;
+      line-height: 1.35;
     }
 
     .about {
@@ -354,15 +368,22 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-visual { display: none; }
       .can, .grades, .about { grid-template-columns: 1fr 1fr; }
-      .slide { flex-basis: 86%; }
-      .slide img { width: 128px; }
-      .built.wide .slide img { width: min(100%, 340px); }
-      .ad-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-      .ad, .ad-lead { flex: 0 0 72vw; scroll-snap-align: start; grid-row: auto; }
+      .hero-copy, .section-head, h1, h2, .built h3 { text-align: center; }
+      h1, .section-head p { margin-inline: auto; }
+      .actions { justify-content: center; }
+      .can { text-align: left; }
+      .slide { flex-basis: 150px; width: 150px; }
+      .built.wide .slide { flex-basis: 78vw; width: 78vw; }
+      .ad { flex-basis: 62vw; }
+      .ad.is-mid { flex-basis: 68vw; }
+      .ad.is-tall { flex-basis: 58vw; }
+      .ad.is-active, .ad.is-tall.is-active { flex-basis: 74vw; }
       .bar { flex-wrap: wrap; padding: 12px 0 10px; gap: 10px 16px; }
       nav { order: 3; width: 100%; margin-left: 0; gap: 16px; }
-      .section-head, .contact, footer { display: block; }
-      .contact-links { text-align: left; margin-top: 18px; }
+      .section-head, .contact, footer { display: block; text-align: center; }
+      .contact h2 { margin-inline: auto; }
+      .contact-links { text-align: center; margin-top: 18px; }
+      nav { justify-content: center; }
     }
     @media (max-width: 680px) {
       .wrap, .bar { width: min(1180px, calc(100% - 28px)); }
@@ -376,7 +397,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .slide figcaption { transition: none; }
+      .ad { transition: none; }
     }
   </style>
 </head>
@@ -440,7 +461,7 @@
             </div>
             <div class="meta">
               <b>Brezay <span class="time">0:31</span></b>
-              <span>Studio interview. Lit, graded, and captioned for Instagram.</span>
+              <span>A studio interview, ready to post.</span>
             </div>
           </article>
           <article class="piece">
@@ -450,7 +471,7 @@
             </div>
             <div class="meta">
               <b>It saves you time <span class="time">0:22</span></b>
-              <span>Sound Credit. Event interviews cut to one product benefit, in 4:5.</span>
+              <span>A short ad with one clear point.</span>
             </div>
           </article>
           <article class="piece">
@@ -460,7 +481,7 @@
             </div>
             <div class="meta">
               <b>Victoria Alex <span class="time">0:27</span></b>
-              <span>Stage footage and interview in one vertical story on credits and splits.</span>
+              <span>Stage video and an interview in one story.</span>
             </div>
           </article>
           <article class="piece">
@@ -470,7 +491,7 @@
             </div>
             <div class="meta">
               <b>Tony D <span class="time">0:53</span></b>
-              <span>Studio sit-down for Instagram. Light, grade, and caption timing.</span>
+              <span>A studio talk with light and captions.</span>
             </div>
           </article>
           <article class="piece">
@@ -480,7 +501,7 @@
             </div>
             <div class="meta">
               <b>Your credits aren’t lost <span class="time">0:18</span></b>
-              <span>Sound Credit. Trade-show interviews plus a graphic that states the point.</span>
+              <span>Interviews plus one clear point.</span>
             </div>
           </article>
         </div>
@@ -572,21 +593,21 @@
           <p>Static campaign creative for Sound Credit. The product, the offer, and one next step.</p>
         </div>
         <div class="ad-row">
-          <figure class="ad ad-lead">
+          <figure class="ad">
             <img src="media/ads/made-for.jpg" alt="Sound Credit hero ad: Made for how music really gets made.">
-            <figcaption>Hero. One line, one button.</figcaption>
+            <figcaption>One line and one button.</figcaption>
           </figure>
-          <figure class="ad">
-            <img src="media/ads/organize.jpg" alt="Vertical Sound Credit ad in a studio: Organize your music. Share it in one click.">
-            <figcaption>Photo ad. Studio, then the offer.</figcaption>
-          </figure>
-          <figure class="ad">
-            <img src="media/ads/recreation.jpg" alt="Graphic Sound Credit ad with music folders and a Collab button.">
-            <figcaption>Graphic version of the same offer.</figcaption>
-          </figure>
-          <figure class="ad">
+          <figure class="ad is-mid">
             <img src="media/ads/transfers.jpg" alt="Sound Credit ad: we don't settle for just transfers, with laptop and phone product UI.">
-            <figcaption>Product ad. The screen is the proof.</figcaption>
+            <figcaption>The product on a laptop and a phone.</figcaption>
+          </figure>
+          <figure class="ad is-tall">
+            <img src="media/ads/recreation.jpg" alt="Graphic Sound Credit ad with music folders and a Collab button.">
+            <figcaption>The same offer, drawn as a picture.</figcaption>
+          </figure>
+          <figure class="ad is-tall">
+            <img src="media/ads/organize.jpg" alt="Vertical Sound Credit ad in a studio: Organize your music. Share it in one click.">
+            <figcaption>A studio photo, then the offer.</figcaption>
           </figure>
         </div>
       </div>
@@ -603,15 +624,15 @@
           <div class="strip" tabindex="0" aria-label="Pocket Manager screens">
             <figure class="slide is-active">
               <img src="media/apps/pocket-focus.jpg" alt="Pocket Manager Focus tab with budget health and today's tasks">
-              <figcaption>Focus. This is the home tab. The bar shows what is left of the monthly budget, and the list under it is the only work for today.</figcaption>
+              <figcaption>Today's tasks and the money left.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/pocket-vault.jpg" alt="Pocket Manager Vault tab splitting the monthly budget into four buckets">
-              <figcaption>Vault. This is where the budget is divided. Marketing, production, content, and tools each have an amount.</figcaption>
+              <figcaption>This is where the money goes.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/pocket-strategy.jpg" alt="Pocket Manager Strategy tab with a 30-day roadmap and growth buckets">
-              <figcaption>Strategy. The goal sits at the top, with a 30-day roadmap and how many tasks are already done. The budget split is repeated under it.</figcaption>
+              <figcaption>The big goal and the plan.</figcaption>
             </figure>
           </div>
         </article>
@@ -621,15 +642,15 @@
           <div class="strip" tabindex="0" aria-label="HVAC screens">
             <figure class="slide is-active">
               <img src="media/apps/hvac-today.jpg" alt="HVAC Today dashboard with missed calls and the day's truck order">
-              <figcaption>Today. This is the main dashboard. Missed calls sit on the left until someone answers, and the right side is the day in the order the trucks roll.</figcaption>
+              <figcaption>Calls to answer and today's jobs.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/hvac-calls.jpg" alt="HVAC Calls tab listing missed calls and calls already caught">
-              <figcaption>Calls. Every call is on one list. Missed calls are separated from the ones already caught, and a name opens the note.</figcaption>
+              <figcaption>Every call in one list.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/hvac-board.jpg" alt="HVAC Board tab with one job in each technician's morning and afternoon window">
-              <figcaption>Board. Each technician has a morning window and an afternoon window, with one job in each and the drive time between them.</figcaption>
+              <figcaption>One job in each time slot.</figcaption>
             </figure>
           </div>
         </article>
@@ -639,27 +660,27 @@
           <div class="strip" tabindex="0" aria-label="Job Assistant Search screens">
             <figure class="slide is-active">
               <img src="media/apps/jas-home.jpg" alt="Job Assistant Search home asking for a resume upload">
-              <figcaption>Home. The day opens here. A resume gets uploaded, and matched jobs ranked by pay show up on this screen.</figcaption>
+              <figcaption>Add a resume to start.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/jas-jobs.jpg" alt="Job Assistant Search Jobs tab before a resume is uploaded">
-              <figcaption>Jobs. This tab is the list of roles. It waits for a resume in Profile, then the matches can be filtered.</figcaption>
+              <figcaption>Jobs that fit the resume.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/jas-tailor.jpg" alt="Job Assistant Search Tailor tab for rewriting a resume around a job title">
-              <figcaption>Tailor. A job title goes in the search, and the resume is rewritten for that role. The experience on the resume stays.</figcaption>
+              <figcaption>Change the resume for one job.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/jas-cover.jpg" alt="Job Assistant Search Cover tab with a job description field">
-              <figcaption>Cover. Paste a job description, or a link. The letter is written from the uploaded resume, without adding experience that is not there.</figcaption>
+              <figcaption>Write a short letter for a job.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/jas-applied.jpg" alt="Job Assistant Search Applied tab with an empty tracker">
-              <figcaption>Applied. Roles that have been sent collect on this tab. Until then, the screen says there is nothing to track yet.</figcaption>
+              <figcaption>Jobs you already sent.</figcaption>
             </figure>
             <figure class="slide">
               <img src="media/apps/jas-profile.jpg" alt="Job Assistant Search Profile tab with resume, locations, and job-site search">
-              <figcaption>Profile. The resume, locations, and job-site search are set here. The other tabs read from this screen.</figcaption>
+              <figcaption>Your resume and settings.</figcaption>
             </figure>
           </div>
         </article>
@@ -736,25 +757,26 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    document.querySelectorAll(".strip").forEach(function (strip) {
-      var slides = Array.prototype.slice.call(strip.querySelectorAll(".slide"));
+    document.querySelectorAll(".ad-row").forEach(function (row) {
+      var ads = Array.prototype.slice.call(row.querySelectorAll(".ad"));
       function mark() {
-        var edge = strip.getBoundingClientRect().left + 12;
-        var current = slides[0];
+        var mid = row.getBoundingClientRect().left + Math.min(row.clientWidth * 0.35, 180);
+        var current = ads[0];
         var best = Infinity;
-        slides.forEach(function (slide) {
-          var dist = Math.abs(slide.getBoundingClientRect().left - edge);
+        ads.forEach(function (ad) {
+          var box = ad.getBoundingClientRect();
+          var dist = Math.abs(box.left + box.width / 2 - mid);
           if (dist < best) {
             best = dist;
-            current = slide;
+            current = ad;
           }
         });
-        slides.forEach(function (slide) {
-          slide.classList.toggle("is-active", slide === current);
+        ads.forEach(function (ad) {
+          ad.classList.toggle("is-active", ad === current);
         });
       }
       mark();
-      strip.addEventListener("scroll", mark, { passive: true });
+      row.addEventListener("scroll", mark, { passive: true });
       window.addEventListener("resize", mark);
     });
 
