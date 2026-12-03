@@ -264,93 +264,53 @@
     .ad img { width: 100%; height: auto; border-radius: 16px; background: #07060c; }
     .ad figcaption { font-size: 13.5px; }
 
-    .product {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.85fr);
-      gap: 36px 56px;
-      align-items: center;
-      padding: 42px 0;
-      border-top: 1px solid var(--line);
-    }
-    .product.flip .shots { order: 2; }
-    .product.flip .product-copy { order: 1; }
-    .product.desk { grid-template-columns: 1fr; align-items: start; }
-    .product h3 {
-      margin: 0;
+    .built { padding: 8px 0 28px; }
+    .built h3 {
+      margin: 22px 0 14px;
       font-family: "Instrument Serif", Georgia, serif;
       font-weight: 400;
-      font-size: clamp(34px, 4vw, 48px);
+      font-size: 32px;
       letter-spacing: -0.03em;
     }
-    .blurb { margin: 12px 0 0; color: var(--muted); max-width: 38rem; }
-    .beats { list-style: none; padding: 4px 0 0; margin: 16px 0 0; max-width: 34rem; }
-    .beats li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
-    .beats strong { font-weight: 600; }
-    .beats span { color: var(--muted); }
-    .shots {
-      position: relative;
+    .strip {
       display: flex;
-      justify-content: center;
       gap: 16px;
-      align-items: flex-start;
-      min-width: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 12vw 8px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #3a3058 transparent;
     }
-    .shots::before {
-      content: "";
-      position: absolute;
-      inset: 10% 4% 8%;
-      background:
-        radial-gradient(circle at 28% 24%, rgba(196, 71, 134, 0.38), transparent 58%),
-        radial-gradient(circle at 74% 78%, rgba(141, 116, 242, 0.42), transparent 62%);
-      filter: blur(10px);
-      z-index: 0;
-    }
-    .device {
-      position: relative;
-      z-index: 1;
+    .slide {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
       margin: 0;
-      width: min(230px, 46%);
     }
-    .device:nth-child(2) { margin-top: 36px; }
-    .device img {
-      width: 100%;
-      border-radius: 28px;
+    .slide img {
+      width: 150px;
+      border-radius: 22px;
       border: 1px solid rgba(244, 241, 248, 0.16);
       box-shadow: var(--shadow);
       background: #07060c;
     }
-    .device figcaption {
-      margin: 8px 2px 0;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .built.wide .slide img {
+      width: min(460px, 100%);
+      border-radius: 14px;
     }
-    .switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
-    .switch button {
-      font: inherit;
-      font-size: 13px;
+    .slide figcaption {
+      margin: 12px 0 0;
+      max-width: 36rem;
       color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 13px;
-      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .switch button[aria-pressed="true"] {
-      color: #140e22;
-      background: var(--fg);
-      border-color: var(--fg);
+    .slide.is-active figcaption {
+      opacity: 1;
+      transform: none;
     }
-    .screen {
-      margin: 0;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #07060c;
-      box-shadow: var(--shadow);
-    }
-    .screen img { width: 100%; height: auto; }
-    .screen img[hidden] { display: none; }
 
     .about {
       display: grid;
@@ -394,19 +354,9 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-visual { display: none; }
       .can, .grades, .about { grid-template-columns: 1fr 1fr; }
-      .product, .product.flip { grid-template-columns: 1fr; }
-      .product .product-copy { order: -1; }
-      .product.flip .shots { order: 0; }
-      .shots {
-        justify-content: flex-start;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding: 8px 8px 12px 0;
-      }
-      .device { flex: 0 0 72vw; width: 72vw; scroll-snap-align: center; }
-      .device:nth-child(2) { margin-top: 0; }
-      .screen { overflow-x: auto; }
-      .screen img { width: 980px; max-width: none; }
+      .slide { flex-basis: 86%; }
+      .slide img { width: 128px; }
+      .built.wide .slide img { width: min(100%, 340px); }
       .ad-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
       .ad, .ad-lead { flex: 0 0 72vw; scroll-snap-align: start; grid-row: auto; }
       .bar { flex-wrap: wrap; padding: 12px 0 10px; gap: 10px 16px; }
@@ -426,6 +376,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .slide figcaption { transition: none; }
     }
   </style>
 </head>
@@ -644,72 +595,73 @@
     <section id="apps">
       <div class="wrap">
         <div class="section-head">
-          <h2>Apps</h2>
-          <p>Three products I designed and built. Each one opens on the job it was made to finish.</p>
+          <h2>Apps that I developed</h2>
         </div>
 
-        <article class="product">
-          <div class="shots">
-            <figure class="device">
-              <img src="media/apps/pocket-today.jpg" alt="Pocket Manager Today screen showing budget health and the day's two tasks">
-              <figcaption>Today</figcaption>
+        <article class="built">
+          <h3>Pocket Manager</h3>
+          <div class="strip" tabindex="0" aria-label="Pocket Manager screens">
+            <figure class="slide is-active">
+              <img src="media/apps/pocket-focus.jpg" alt="Pocket Manager Focus tab with budget health and today's tasks">
+              <figcaption>Focus. This is the home tab. The bar shows what is left of the monthly budget, and the list under it is the only work for today.</figcaption>
             </figure>
-            <figure class="device">
-              <img src="media/apps/pocket-vault.jpg" alt="Pocket Manager Vault screen splitting a monthly budget into marketing, production, content, and tools">
-              <figcaption>Vault</figcaption>
+            <figure class="slide">
+              <img src="media/apps/pocket-vault.jpg" alt="Pocket Manager Vault tab splitting the monthly budget into four buckets">
+              <figcaption>Vault. This is where the budget is divided. Marketing, production, content, and tools each have an amount.</figcaption>
             </figure>
-          </div>
-          <div class="product-copy">
-            <p class="eyebrow">01 · Pocket Manager</p>
-            <h3>The day, already decided.</h3>
-            <p class="blurb">A release desk that fits in a pocket. Open it and the screen is the tasks that matter, the money still left, and a vault that has already split the month.</p>
-            <ul class="beats">
-              <li><strong>Today.</strong> <span>Budget health and the day's focus. One list, then it is done.</span></li>
-              <li><strong>Vault.</strong> <span>Marketing, production, content, and tools, each with a number.</span></li>
-              <li><strong>Strategy.</strong> <span>The longer plan stays off the home screen, so the day stays small.</span></li>
-            </ul>
+            <figure class="slide">
+              <img src="media/apps/pocket-strategy.jpg" alt="Pocket Manager Strategy tab with a 30-day roadmap and growth buckets">
+              <figcaption>Strategy. The goal sits at the top, with a 30-day roadmap and how many tasks are already done. The budget split is repeated under it.</figcaption>
+            </figure>
           </div>
         </article>
 
-        <article class="product flip">
-          <div class="shots">
-            <figure class="device">
-              <img src="media/apps/jas-tailor.jpg" alt="JAS screen for rewriting a resume around one job title">
-              <figcaption>Tailor</figcaption>
+        <article class="built wide">
+          <h3>HVAC</h3>
+          <div class="strip" tabindex="0" aria-label="HVAC screens">
+            <figure class="slide is-active">
+              <img src="media/apps/hvac-today.jpg" alt="HVAC Today dashboard with missed calls and the day's truck order">
+              <figcaption>Today. This is the main dashboard. Missed calls sit on the left until someone answers, and the right side is the day in the order the trucks roll.</figcaption>
             </figure>
-            <figure class="device">
-              <img src="media/apps/jas-cover.jpg" alt="JAS cover letter screen with fields for the job title, company, and description">
-              <figcaption>Cover</figcaption>
+            <figure class="slide">
+              <img src="media/apps/hvac-calls.jpg" alt="HVAC Calls tab listing missed calls and calls already caught">
+              <figcaption>Calls. Every call is on one list. Missed calls are separated from the ones already caught, and a name opens the note.</figcaption>
             </figure>
-          </div>
-          <div class="product-copy">
-            <p class="eyebrow">02 · JAS</p>
-            <h3>Job Assistant Search.</h3>
-            <p class="blurb">A resume goes in. Open roles come back ranked by pay. The resume is rewritten for one title, and the cover letter is written from experience that is already on the page.</p>
-            <ul class="beats">
-              <li><strong>Match.</strong> <span>Roles lined up by pay, from the resume on file.</span></li>
-              <li><strong>Tailor.</strong> <span>Pick a position. The resume is rewritten for that role, and the real experience stays.</span></li>
-              <li><strong>Cover.</strong> <span>Paste the job. The letter does not invent a history that is not there.</span></li>
-            </ul>
+            <figure class="slide">
+              <img src="media/apps/hvac-board.jpg" alt="HVAC Board tab with one job in each technician's morning and afternoon window">
+              <figcaption>Board. Each technician has a morning window and an afternoon window, with one job in each and the drive time between them.</figcaption>
+            </figure>
           </div>
         </article>
 
-        <article class="product desk">
-          <div class="product-copy">
-            <p class="eyebrow">03 · HVAC</p>
-            <h3>One board. Each shop's name on it.</h3>
-            <p class="blurb">A dispatch desk for HVAC companies. Missed after-hours calls stay on the screen until someone answers. The day is already in the order the trucks roll: one job to a window, and the drive time between them. The same product wears the shop. Northline Comfort in Dallas. Hearth &amp; Coil in Fort Worth.</p>
-            <div class="switch" role="group" aria-label="HVAC screens">
-              <button type="button" aria-pressed="true">Today</button>
-              <button type="button" aria-pressed="false">Northline board</button>
-              <button type="button" aria-pressed="false">Hearth &amp; Coil</button>
-            </div>
+        <article class="built">
+          <h3>Job Assistant Search</h3>
+          <div class="strip" tabindex="0" aria-label="Job Assistant Search screens">
+            <figure class="slide is-active">
+              <img src="media/apps/jas-home.jpg" alt="Job Assistant Search home asking for a resume upload">
+              <figcaption>Home. The day opens here. A resume gets uploaded, and matched jobs ranked by pay show up on this screen.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="media/apps/jas-jobs.jpg" alt="Job Assistant Search Jobs tab before a resume is uploaded">
+              <figcaption>Jobs. This tab is the list of roles. It waits for a resume in Profile, then the matches can be filtered.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="media/apps/jas-tailor.jpg" alt="Job Assistant Search Tailor tab for rewriting a resume around a job title">
+              <figcaption>Tailor. A job title goes in the search, and the resume is rewritten for that role. The experience on the resume stays.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="media/apps/jas-cover.jpg" alt="Job Assistant Search Cover tab with a job description field">
+              <figcaption>Cover. Paste a job description, or a link. The letter is written from the uploaded resume, without adding experience that is not there.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="media/apps/jas-applied.jpg" alt="Job Assistant Search Applied tab with an empty tracker">
+              <figcaption>Applied. Roles that have been sent collect on this tab. Until then, the screen says there is nothing to track yet.</figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="media/apps/jas-profile.jpg" alt="Job Assistant Search Profile tab with resume, locations, and job-site search">
+              <figcaption>Profile. The resume, locations, and job-site search are set here. The other tabs read from this screen.</figcaption>
+            </figure>
           </div>
-          <figure class="screen">
-            <img src="media/apps/hvac-today.jpg" alt="Northline Comfort today view, with missed calls on the left and the day's jobs in truck order on the right">
-            <img src="media/apps/hvac-board.jpg" alt="Northline Comfort dispatcher board, one job in each morning and afternoon window" hidden>
-            <img src="media/apps/hvac-hearth.jpg" alt="Hearth and Coil dispatcher board, the same layout with that shop's technicians and jobs" hidden>
-          </figure>
         </article>
       </div>
     </section>
@@ -784,16 +736,26 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    document.querySelectorAll(".product.desk").forEach(function (block) {
-      var buttons = block.querySelectorAll(".switch button");
-      var shots = block.querySelectorAll(".screen img");
-      buttons.forEach(function (btn, i) {
-        btn.addEventListener("click", function () {
-          buttons.forEach(function (other) { other.setAttribute("aria-pressed", "false"); });
-          btn.setAttribute("aria-pressed", "true");
-          shots.forEach(function (img, n) { img.hidden = n !== i; });
+    document.querySelectorAll(".strip").forEach(function (strip) {
+      var slides = Array.prototype.slice.call(strip.querySelectorAll(".slide"));
+      function mark() {
+        var edge = strip.getBoundingClientRect().left + 12;
+        var current = slides[0];
+        var best = Infinity;
+        slides.forEach(function (slide) {
+          var dist = Math.abs(slide.getBoundingClientRect().left - edge);
+          if (dist < best) {
+            best = dist;
+            current = slide;
+          }
         });
-      });
+        slides.forEach(function (slide) {
+          slide.classList.toggle("is-active", slide === current);
+        });
+      }
+      mark();
+      strip.addEventListener("scroll", mark, { passive: true });
+      window.addEventListener("resize", mark);
     });
 
     document.querySelectorAll(".compare").forEach(function (block) {
